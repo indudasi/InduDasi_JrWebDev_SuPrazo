@@ -1,0 +1,304 @@
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* BODY */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background: linear-gradient(135deg,
+            #b58ea1,
+            #9d7a95,
+            #8c6f8f);
+
+    transition: 0.4s ease;
+}
+
+/* DARK MODE */
+body.dark {
+    background: linear-gradient(135deg,
+            #2b1f24,
+            #3d2c3c,
+            #2e2430);
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 100%;
+    max-width: 600px;
+    min-height: 350px;
+
+    background: rgba(255, 255, 255, 0.22);
+
+    backdrop-filter: blur(12px);
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.18);
+
+    color: #2f2431;
+
+    animation: fadeIn 0.5s ease;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* DARK MODE BUTTON */
+#themeToggle {
+    width: 48px;
+    height: 48px;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    background: white;
+    color: #444;
+
+    font-size: 18px;
+
+    transition: 0.3s ease;
+}
+
+#themeToggle:hover {
+    transform: scale(1.08);
+}
+
+/* INPUT SECTION */
+.input-section {
+    display: flex;
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+/* INPUT */
+#taskInput {
+    flex: 1;
+
+    padding: 14px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 14px;
+
+    font-size: 16px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    color: #2b2026;
+}
+
+/* ADD BUTTON */
+#addTaskBtn {
+    padding: 14px 22px;
+
+    border: none;
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    background: #6f4e5d;
+
+    color: white;
+
+    transition: 0.3s ease;
+}
+
+#addTaskBtn:hover {
+    background: #5d3f4c;
+    transform: translateY(-2px);
+}
+
+/* TASK LIST */
+#taskList {
+    list-style: none;
+}
+
+/* TASK ITEM */
+.task {
+    background: rgba(255, 255, 255, 0.25);
+
+    padding: 16px;
+    margin-bottom: 14px;
+
+    border-radius: 16px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    animation: slideIn 0.3s ease;
+}
+
+/* TASK TEXT */
+.task span {
+    flex: 1;
+    cursor: pointer;
+
+    font-size: 15px;
+    color: #2f2431;
+}
+
+/* COMPLETED TASK */
+.task.completed span {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* BUTTON CONTAINER */
+.task div {
+    display: flex;
+    gap: 8px;
+}
+
+/* EDIT BUTTON */
+.edit-btn {
+    border: none;
+
+    padding: 9px 11px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    background: #7b6d8d;
+    color: white;
+
+    transition: 0.3s ease;
+}
+
+.edit-btn:hover {
+    background: #67597a;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+    border: none;
+
+    padding: 9px 11px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    background: #b56576;
+    color: white;
+
+    transition: 0.3s ease;
+}
+
+.delete-btn:hover {
+    background: #9f4f61;
+}
+
+/* TASK COUNTER */
+.task-counter {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 12px;
+
+    font-size: 15px;
+    color: #3b2b35;
+    font-weight: 500;
+}
+
+/* CLEAR BUTTON */
+.clear-btn {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    background: #5d414d;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: 0.3s ease;
+}
+
+.clear-btn:hover {
+    background: #4c333d;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:600px) {
+
+    .container {
+        padding: 22px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    #addTaskBtn {
+        width: 100%;
+    }
+}
